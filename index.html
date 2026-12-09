@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clube do Banho · Escolha seu plano</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--amb:#FFA300;--org:#DA5F13;--cya:#04A9DB;--bg:#F6EFE7;--dk:#1E1E1E;--mid:#404040}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--dk);overflow-x:hidden}
+header{background:#fff;padding:22px 6vw;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:30px;line-height:.92}
+.logo span{display:block;color:var(--amb)} .logo b{color:var(--org)} .logo i{color:var(--cya);font-style:normal}
+.brands{color:var(--mid);font-weight:600}
+.hero{text-align:center;padding:60px 6vw 30px;position:relative}
+.hero h1{font-size:clamp(36px,5vw,64px);font-weight:800;color:var(--amb);animation:up .7s both}
+.hero h1 em{color:var(--org);font-style:normal}
+.hero p{color:var(--mid);font-size:20px;margin-top:10px;animation:up .7s .15s both}
+.bubble{position:absolute;border:6px solid var(--amb);border-radius:50%;opacity:.6;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px)}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.porte{display:flex;gap:10px;justify-content:center;margin:24px 0 10px;animation:up .7s .25s both;flex-wrap:wrap}
+.porte button{font:600 16px Outfit;border:2px solid #fff;background:#fff;padding:10px 22px;border-radius:999px;cursor:pointer;transition:.25s;color:var(--mid)}
+.porte button:hover{transform:translateY(-3px);border-color:var(--amb)}
+.porte button.on{background:var(--dk);color:#fff;border-color:var(--dk)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;padding:30px 6vw 60px;max-width:1300px;margin:auto}
+.plan{background:#fff;border-radius:32px;padding:34px 30px;position:relative;transition:.35s cubic-bezier(.2,.8,.2,1);animation:up .8s both;cursor:pointer;border:4px solid transparent}
+.plan:nth-child(2){animation-delay:.12s}.plan:nth-child(3){animation-delay:.24s}
+.plan:hover{transform:translateY(-12px) rotate(-1deg);box-shadow:0 24px 50px rgba(0,0,0,.12)}
+.plan.sel{border-color:var(--c)}
+.plan .tag{display:inline-flex;gap:6px;align-items:center;background:var(--c);color:#fff;font-weight:800;padding:8px 18px;border-radius:999px;letter-spacing:.05em}
+.plan.vip .tag{color:var(--dk);outline:3px solid var(--amb);outline-offset:3px}
+.drop{width:14px;height:18px;background:#fff;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform:rotate(180deg);display:inline-block}
+.plan.vip .drop{background:var(--dk)}
+.plan:hover .drop{animation:bob .6s infinite}
+@keyframes bob{50%{transform:rotate(180deg) translateY(-3px)}}
+.badge{position:absolute;top:-16px;right:24px;background:var(--dk);color:#fff;font-weight:600;padding:8px 16px;border-radius:999px;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.crown{position:absolute;top:-30px;right:30px;font-size:42px;animation:float 3s infinite}
+.plan h2{font-size:34px;margin:20px 0 4px}
+.plan .qtd{color:var(--c);font-weight:800;font-size:22px}
+.plan ul{list-style:none;margin:18px 0;color:var(--mid);line-height:1.6}
+.plan ul li::before{content:"✓ ";color:var(--c);font-weight:800}
+.price{font-size:52px;font-weight:800;transition:.3s} .price small{font-size:22px}
+.per{color:var(--mid);margin-bottom:22px}
+.wa{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;background:#25D366;color:#fff;text-decoration:none;font:800 18px Outfit;padding:16px;border-radius:999px;transition:.25s}
+.wa:hover{transform:scale(1.05);box-shadow:0 10px 24px rgba(37,211,102,.4)}
+.note{text-align:center;color:var(--mid);font-size:14px;padding:0 6vw 40px;max-width:900px;margin:auto}
+.flash{animation:flash .4s}@keyframes flash{50%{opacity:.2;transform:scale(.95)}}
+</style>
+</head>
+<body>
+<header><div class="logo"><span>CLUBE DO</span><b>BANH</b><i>O</i></div><div class="brands">Pet+ · Petnaus</div></header>
+<section class="hero">
+  <div class="bubble" style="width:70px;height:70px;left:8%;top:40px"></div>
+  <div class="bubble" style="width:40px;height:40px;right:10%;top:90px;border-color:var(--cya);animation-delay:1s"></div>
+  <h1>Escolha o plano de <em>banho do seu cão</em></h1>
+  <p>Mais banhos. Mais carinho. Mais economia. Ciclos de 30 dias.</p>
+  <div class="porte"><button class="on" data-p="Pequeno">Pequeno · até 10 kg</button><button data-p="Médio">Médio · 10 a 25 kg</button><button data-p="Grande">Grande · 25 a 40 kg</button></div>
+</section>
+<section class="plans">
+  <div class="plan" style="--c:var(--cya)" data-plan="Essencial">
+    <span class="tag"><i class="drop"></i> PLANO ESSENCIAL</span>
+    <h2>Essencial</h2><div class="qtd">4 banhos a cada 30 dias</div>
+    <ul><li>Banho, secagem e escovação</li><li>Higiene bucal e do ouvido externo</li><li>Perfume e finalização</li><li>Corte de unhas, quando necessário</li></ul>
+    <div class="price" data-v="199.9,259.9,319.9"></div><div class="per">por 30 dias</div>
+    <a class="wa" target="_blank">Quero o Essencial no WhatsApp</a>
+  </div>
+  <div class="plan" style="--c:var(--org)" data-plan="Plus">
+    <div class="badge">🏆 O mais escolhido</div>
+    <span class="tag"><i class="drop"></i><i class="drop"></i> PLANO PLUS</span>
+    <h2>Plus</h2><div class="qtd">6 banhos a cada 30 dias</div>
+    <ul><li>Todos os cuidados do banho</li><li>1 hidratação por ciclo</li><li>1 tosa higiênica por ciclo</li></ul>
+    <div class="price" data-v="249.9,329.9,399.9"></div><div class="per">por 30 dias</div>
+    <a class="wa" target="_blank">Quero o Plus no WhatsApp</a>
+  </div>
+  <div class="plan vip" style="--c:var(--amb)" data-plan="VIP">
+    <div class="crown">👑</div>
+    <span class="tag"><i class="drop"></i><i class="drop"></i><i class="drop"></i> PLANO VIP</span>
+    <h2>VIP</h2><div class="qtd" style="color:var(--org)">Banhos ilimitados*</div>
+    <ul><li>Todos os cuidados do banho</li><li>2 hidratações e 2 tosas higiênicas por ciclo</li><li>10% de desconto na tosa completa</li></ul>
+    <div class="price" data-v="299.9,399.9,499.9"></div><div class="per">por 30 dias</div>
+    <a class="wa" target="_blank">Quero o VIP no WhatsApp</a>
+  </div>
+</section>
+<p class="note">*Mediante agendamento e respeitando a frequência adequada à saúde do cão. Acima de 40 kg, ou em caso de pelagem ou atendimento especial, consulte a equipe. Valores de demonstração, sujeitos a aprovação.</p>
+<script>
+const WHATS=""; // coloque aqui o número com DDI e DDD, ex.: "5592999999999"
+let porte=0;const names=['Pequeno','Médio','Grande'];
+const fmt=v=>'<small>R$ </small>'+v.toFixed(2).replace('.',',');
+function update(){document.querySelectorAll('.plan').forEach(p=>{const v=p.querySelector('.price').dataset.v.split(',').map(Number)[porte];const pr=p.querySelector('.price');pr.classList.remove('flash');void pr.offsetWidth;pr.classList.add('flash');pr.innerHTML=fmt(v);
+ const msg=`Olá! Quero assinar o Plano ${p.dataset.plan} do Clube do Banho para meu cão de porte ${names[porte]} (R$ ${v.toFixed(2).replace('.',',')} por 30 dias).`;
+ p.querySelector('.wa').href=`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;});}
+document.querySelectorAll('.porte button').forEach((b,i)=>b.onclick=()=>{document.querySelectorAll('.porte button').forEach(x=>x.classList.remove('on'));b.classList.add('on');porte=i;update();});
+document.querySelectorAll('.plan').forEach(p=>p.onclick=()=>{document.querySelectorAll('.plan').forEach(x=>x.classList.remove('sel'));p.classList.add('sel');});
+update();
+</script>
+</body>
+</html>
